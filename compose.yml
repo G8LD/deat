@@ -1,7 +1,7 @@
 services:
 
   db:
-    image: postgres:18
+    image: postgres:19
     restart: always
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d app"]
@@ -16,7 +16,7 @@ services:
       - POSTGRES_DB=app
 
   redis:
-    image: redis:7-alpine
+    image: redis:8-alpine
     restart: always
     command: ["redis-server", "--appendonly", "yes", "--requirepass", "${REDIS_PASSWORD:?Variable not set}"]
     healthcheck:
